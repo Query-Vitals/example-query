@@ -33,9 +33,9 @@ npm start          # start the API on http://localhost:3000
 Then compare:
 
 ```bash
-curl -s localhost:3000/authors/n-plus-1 | jq .queryCount   # => 51
-curl -s localhost:3000/authors/joined   | jq .queryCount   # => 1
-curl -s localhost:3000/authors/batched  | jq .queryCount   # => 2
+curl -s localhost:3000/samples/n-plus-1 | jq .queryCount   # => 51
+curl -s localhost:3000/samples/joined   | jq .queryCount   # => 1
+curl -s localhost:3000/samples/batched  | jq .queryCount   # => 2
 
 curl -s localhost:3000/samples/no-index | jq '{accessType,rowsExamined,ms}'  # type=ALL, ~100k
 curl -s localhost:3000/samples/indexed  | jq '{accessType,rowsExamined,ms}'  # type=ref, ~100
