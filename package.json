@@ -1,0 +1,16 @@
+{
+  "name": "n1query",
+  "version": "1.0.0",
+  "description": "A minimal demo of the N+1 query problem (and its fix) against MySQL.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

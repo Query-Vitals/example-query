@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: n1query-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_DATABASE: blog
+      MYSQL_USER: demo
+      MYSQL_PASSWORD: demopw
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpw"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command:
+      - --performance-schema=ON
+      - --performance-schema-consumer-events-statements-history-long=ON
+      - --performance-schema-instrument=statement/%=ON
+
+volumes:
+  mysql-data:
