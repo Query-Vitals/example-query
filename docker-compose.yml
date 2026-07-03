@@ -23,5 +23,48 @@ services:
       - --performance-schema-consumer-events-statements-history-long=ON
       - --performance-schema-instrument=statement/%=ON
 
+  postgres:
+    image: postgres:16
+    container_name: n1query-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blog
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demopw
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db/init.pg.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d blog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    command:
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+
+  mongodb:
+    image: mongo:7
+    container_name: n1query-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: demo
+      MONGO_INITDB_ROOT_PASSWORD: demopw
+      MONGO_INITDB_DATABASE: blog
+    ports:
+      - "27020:27017"
+    volumes:
+      - ./db/init.mongo.js:/docker-entrypoint-initdb.d/init.js:ro
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   mysql-data:
+  postgres-data:
+  mongo-data:

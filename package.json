@@ -1,7 +1,7 @@
 {
   "name": "n1query",
   "version": "1.0.0",
-  "description": "A minimal demo of the N+1 query problem (and its fix) against MySQL.",
+  "description": "A minimal demo of the N+1 query problem (and its fix) against MySQL, PostgreSQL, and MongoDB.",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "express": "^4.19.2",
-    "mysql2": "^3.11.0"
+    "mongodb": "^6.8.0",
+    "mysql2": "^3.11.0",
+    "pg": "^8.12.0"
   }
 }
